@@ -1,0 +1,16 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["config:recommended"],
+	"packageRules": [
+		{
+			"description": "svelte-check and SvelteKit only support TypeScript 5-6; revisit when they support 7.",
+			"matchPackageNames": ["typescript"],
+			"allowedVersions": "<7"
+		},
+		{
+			"description": "Alchemy pins a matching Effect version, and its packages must share one version, so they only work when updated together.",
+			"groupName": "alchemy and effect",
+			"matchPackageNames": ["alchemy", "@alchemy.run/**", "@distilled.cloud/**", "effect", "@effect/**"]
+		}
+	]
+}
