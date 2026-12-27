@@ -47,9 +47,9 @@
 		"polled": "bun scripts/polled.ts",
 		"game-data": "bun scripts/build-game-data.ts",
 		"icons": "bun scripts/icons.ts",
-		"lint": "oxlint",
-		"fmt": "oxfmt",
-		"fmt:check": "oxfmt --check",
+		"lint": "bun lint",
+		"fmt": "bun fmt",
+		"fmt:check": "bun fmt --no-script --check",
 		"plan:prod": "bun run build && alchemy plan --stage prod",
 		"deploy:prod": "bun run build && alchemy deploy --stage prod"
 	},
@@ -70,8 +70,6 @@
 		"@types/node": "^26.6.5",
 		"alchemy": "2.0.0-beta.81",
 		"aws4fetch": "1.0.20",
-		"oxfmt": "^0.73.0",
-		"oxlint": "^1.88.0",
 		"sharp": "0.35.5",
 		"skia-canvas": "2.0.2",
 		"svelte": "^5.57.2",
@@ -82,7 +80,7 @@
 		"wrangler": "^4.97.0"
 	},
 	"engines": {
-		"bun": ">=1.4.3"
+		"bun": ">=1.5.0"
 	},
 	"patchedDependencies": {
 		"@rickyzhangca/fpsr@0.0.3": "patches/@rickyzhangca%2Ffpsr@0.0.3.patch"
