@@ -150,7 +150,7 @@ Tailwind 4. Deploys use [Alchemy](https://alchemy.run).
 
 ## Requirements
 
-- [mise](https://mise.jdx.dev) (installs the bun and Node versions in `mise.toml`), or bun 1.4.3
+- [mise](https://mise.jdx.dev) (installs the bun and Node versions in `mise.toml`), or bun 1.5.0
   and Node 26 on your PATH. Node is needed by wrangler's remote bindings.
 - No Cloudflare account for local development: D1 and R2 run under miniflare in `.wrangler/state`.
 - Only for making icons and renders: an installed Factorio, `cwebp` (libwebp) on PATH for
@@ -178,8 +178,8 @@ this repository.
 | `bun run dev`                                                  | Vite dev server with local D1 and R2                                                                                                                                                                                                                 |
 | `bun run build` / `bun run preview`                            | production build / serve it locally with wrangler on port 4173                                                                                                                                                                                       |
 | `bun run check`                                                | wrangler types check and svelte-check (app, scripts and Alchemy config); must report 0 errors                                                                                                                                                        |
-| `bun run lint`                                                 | oxlint                                                                                                                                                                                                                                               |
-| `bun run fmt` / `bun run fmt:check`                            | oxfmt (tabs, single quotes, width 140)                                                                                                                                                                                                               |
+| `bun run lint`                                                 | bun lint                                                                                                                                                                                                                                             |
+| `bun run fmt` / `bun run fmt:check`                            | bun fmt (tabs, single quotes, width 140)                                                                                                                                                                                                             |
 | `bun test src/lib scripts`                                     | unit, pipeline, upload and script tests (see below)                                                                                                                                                                                                  |
 | `bun run db:migrate` / `bun run db:reset`                      | apply migrations to the local D1 database / wipe and re-create it                                                                                                                                                                                    |
 | `bun run backfill --stage local\|prod [--limit N] [--ids a,b]` | stream prints from the mirror, at its current commit, into a stage's D1 and R2; resumable; other flags are listed in `scripts/backfill.ts`                                                                                                           |
@@ -271,7 +271,7 @@ Wube Software or factorioprints.com.
 
 Issues and pull requests are welcome. Before opening a pull request, run `bun run check` (0
 errors), `bun run lint`, `bun run fmt:check` and `bun test src/lib scripts`. Formatting and linting
-use oxfmt and oxlint only. Never commit print records from any site, game renders, icons or other
+use `bun fmt` and `bun lint` only. Never commit print records from any site, game renders, icons or other
 files made from the game's sprites: `.gitignore` keeps them out.
 
 ## Licence
